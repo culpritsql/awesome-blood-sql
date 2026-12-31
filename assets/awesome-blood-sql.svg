@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="name detail">
+  <title id="name">Awesome Blood SQL</title>
+  <desc id="detail">Drivers, engines and query tools for Blood. A crimson drop hovers over a database.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".15">
+      <stop stop-color="#101017"/><stop offset=".58" stop-color="#19111b"/><stop offset="1" stop-color="#130d17"/>
+    </linearGradient>
+    <radialGradient id="red">
+      <stop stop-color="#ef184c" stop-opacity=".42"/><stop offset="1" stop-color="#ed1641" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ruby" x1=".2" y1=".08" x2=".8" y2="1">
+      <stop stop-color="#ffa5a1"/><stop offset=".27" stop-color="#ff435d"/><stop offset=".6" stop-color="#fb1646"/><stop offset=".86" stop-color="#c3073b"/><stop offset="1" stop-color="#730a32"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#29212f"/><stop offset=".11" stop-color="#453645"/><stop offset=".36" stop-color="#251b2c"/>
+      <stop offset=".7" stop-color="#17131f"/><stop offset=".92" stop-color="#261c2b"/><stop offset="1" stop-color="#17121f"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#8c6679" stop-opacity=".35"/><stop offset=".28" stop-color="#e6c6d6" stop-opacity=".67"/>
+      <stop offset=".57" stop-color="#ff5270"/><stop offset="1" stop-color="#911938"/>
+    </linearGradient>
+    <linearGradient id="label">
+      <stop stop-color="#ff9e9d"/><stop offset="1" stop-color="#ff385e"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffb5c3" opacity=".21"/>
+    </pattern>
+    <linearGradient id="reveal"><stop/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <mask id="fade"><rect x="525" width="675" height="300" fill="url(#reveal)"/></mask>
+    <clipPath id="card"><rect width="1200" height="300" rx="20"/></clipPath>
+    <g id="disc">
+      <path d="M-112 0v19a112 29 0 0 0 224 0V0Z" fill="url(#metal)" stroke="#83576f" stroke-opacity=".6"/>
+      <ellipse rx="112" ry="29" fill="#211420" stroke="url(#edge)" stroke-width="1.5"/>
+      <ellipse rx="96" ry="22" fill="none" stroke="#dc4f74" stroke-opacity=".35"/>
+      <path d="M-70 31q9 2 17 2.8" fill="none" stroke="#ff6580" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="-44" cy="35.5" r="1.6" fill="#ffa8b2"/>
+    </g>
+    <path id="spark" d="M0 -12Q1 -1 12 0Q1 1 0 12Q-1 1 -12 0Q-1 -1 0 -12Z"/>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="300" fill="url(#ink)"/>
+    <ellipse cx="966" cy="168" rx="333" ry="217" fill="url(#red)" opacity=".6"/>
+    <rect width="1200" height="300" fill="url(#dots)" mask="url(#fade)"/>
+    <g transform="translate(949 167)" fill="none" stroke="#ff6984">
+      <g opacity=".17">
+        <ellipse rx="163" ry="49"/><ellipse rx="208" ry="66"/><ellipse rx="260" ry="86"/><ellipse rx="335" ry="115"/>
+      </g>
+      <path d="M-260 0a260 86 0 0 1 143-77M163 0a163 49 0 0 1-56 37M-208 0a208 66 0 0 0 96 56" opacity=".68"/>
+      <g fill="#ffd7d9">
+        <circle cx="-117" cy="-77" r="2.5"/><circle cx="-208" r="2.5"/><circle cx="163" r="2"/>
+      </g>
+    </g>
+    <g transform="translate(949 151)">
+      <ellipse cy="67" rx="165" ry="55" fill="url(#red)"/>
+      <use href="#disc" y="65"/>
+      <use href="#disc" y="33"/>
+      <use href="#disc"/>
+      <ellipse rx="82" ry="23" fill="url(#red)"/>
+      <ellipse rx="59" ry="12" fill="none" stroke="#ff6379" stroke-opacity=".55"/>
+      <ellipse rx="32" ry="6" fill="none" stroke="#ff8a99" stroke-opacity=".75"/>
+      <ellipse cy="-45" rx="121" ry="103" fill="url(#red)"/>
+      <path d="M0 -122C-8 -98 -42 -70 -42 -47A42 42 0 0 0 42 -47C42 -71 12 -94 0 -122Z" fill="url(#ruby)" stroke="#ff627a" stroke-width="1.4"/>
+      <path d="M-6 -101C-16 -80 -39 -64 -36 -43Q-33 -32 -28 -33C-18 -34 -29 -51 -6 -101Z" fill="#fff6ec" opacity=".4"/>
+      <path d="M-23 -17C7 1 42 -24 36 -55Q35 -21 -23 -17" fill="#ff9eae" opacity=".46"/>
+      <use href="#spark" x="-112" y="-75" fill="#ffc5c8"/>
+      <use href="#spark" x="143" y="-37" fill="#ff607c"/>
+      <use href="#spark" x="190" y="66" fill="#ffa8ad"/>
+    </g>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+      <use href="#spark" x="78" y="65" fill="#ff526d"/>
+      <text x="104" y="72" font-size="21" font-weight="650" letter-spacing="6.5" fill="#ff8193">AWESOME</text>
+      <text x="60" y="183" font-size="110" font-weight="710" letter-spacing="-2.2" fill="#faf7fb">Blood<tspan dx="28" fill="url(#label)">SQL</tspan></text>
+      <text x="67" y="241" font-size="28" font-weight="420" letter-spacing="-.25" fill="#d2c8d2">Drivers, engines and query tools for Blood</text>
+    </g>
+    <rect x=".8" y=".8" width="1198.4" height="298.4" rx="19.3" fill="none" stroke="#aa7484" stroke-opacity=".25"/>
+  </g>
+</svg>
