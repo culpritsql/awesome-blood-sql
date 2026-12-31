@@ -3,10 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="#postgresql">PostgreSQL</a> &ensp; <a href="#sql-server">SQL Server</a> &ensp; <a href="#sqlite-and-duckdb">SQLite and DuckDB</a> &ensp; <a href="#query-tools">Query tools</a> &ensp; <a href="#wire-formats">Wire formats</a> &ensp; <a href="#desktop">Desktop</a>
+  <a href="#postgresql">PostgreSQL</a> &ensp; <a href="#sql-server">SQL Server</a> &ensp; <a href="#sqlite-and-duckdb">SQLite and DuckDB</a> &ensp; <a href="#clickhouse">ClickHouse</a> &ensp; <a href="#mongodb">MongoDB</a><br>
+  <a href="#query-tools">Query tools</a> &ensp; <a href="#wire-formats">Wire formats</a> &ensp; <a href="#desktop">Desktop</a>
 </p>
 
-**New to [Blood](https://github.com/anomalyco/blood)?** Start with [`sql`](#query-tools) and an adapter for typed queries. Pick a driver for database-specific features or a codec if you already have a transport.
+**Choosing a database tool for [Blood](https://github.com/anomalyco/blood)?** Start with [`sql`](#query-tools) and an adapter for typed SQL queries. For database-specific features, pick a driver. For MongoDB documents, start with [BSON](#mongodb).
 
 ## PostgreSQL
 
@@ -33,6 +34,22 @@
 | **[Czernina](https://github.com/immannino/czernina)** | Use `sql.Db`, transactions and migrations with DuckDB.<br><sub>`libduckdb` via C</sub> | [Append rows](https://github.com/immannino/czernina/blob/ba4d6dcbbf359307a0e85892054010a51ac7d159/bulk_tests.blood#L30) |
 | **[bloodbORM](https://github.com/pabloprx/bloodborm)** | Generate additive SQLite migrations from Blood structs.<br><sub>`sql.sqlite`</sub> | [Migrations](https://github.com/pabloprx/bloodborm/blob/bd1eec828ae40ae2d7f14cca63915a9a5e94f615/bloodborm_tests.blood#L303) |
 
+## ClickHouse
+
+| Project | What it does | Example |
+| --- | --- | --- |
+| **[Slaughterhouse](https://github.com/oorestisime/slaughterhouse)** | Bind values and stream query results in blocks.<br><sub>Native TCP client and `slaughter` CLI</sub> | [Bind values](https://github.com/oorestisime/slaughterhouse/blob/b45bfa4e962ab19f18821f4f6a176d894967017b/src/live_tests.blood#L10) |
+| **[BloodHouse](https://github.com/sdairs/bloodhouse)** | Run local queries with ClickHouse SQL syntax.<br><sub>Experimental single-node engine</sub> | [Group rows](https://github.com/sdairs/bloodhouse/blob/6bb42093028a49c2a423fbcc350dfc45e4cdf3c2/packages/bh_engine/bh_engine_tests.blood#L604) |
+
+## MongoDB
+
+| Project | What it does | Example |
+| --- | --- | --- |
+| **[mongo.blood](https://github.com/infinitytmbots/mongo.blood)** | Share a pool across tasks and run transactions on a replica set.<br><sub>Optional Blood TLS</sub> | [Roll back](https://github.com/infinitytmbots/mongo.blood/blob/ecd4fb3fe8d6676175422d12e9d7df1e522176ce/live_tests.blood#L513) |
+| **[blood-mongo](https://github.com/tedin7/blood-mongo)** | Filter, sort and page through documents on one server.<br><sub>Standalone server · No TLS</sub> | [Find options](https://github.com/tedin7/blood-mongo/blob/6aecf10f4c28503bf1df0ad680754e1b3b558b4c/mongo/live_tests.blood#L26) |
+| **[typeo](https://github.com/usman1100/typeo)** | Build typed filters and updates from Blood structs.<br><sub>`typeo.mongo` uses `mongo.blood`</sub> | [Typed filters](https://github.com/usman1100/typeo/blob/b993fecb2fec0d7ff02fe9db992f732536b1748a/typeo_mongo/live_tests.blood#L55) |
+| **[bson.blood](https://github.com/infinitytmbots/bson.blood)** | Convert structs to BSON and Extended JSON.<br><sub>Standalone codec · No server required</sub> | [Round trip](https://github.com/infinitytmbots/bson.blood/blob/e740691c5b2b886bb1e04bd2e81afbfb0959e929/model_tests.blood#L92) |
+
 ## Query tools
 
 | Project | What it does | Example |
@@ -53,6 +70,7 @@
 | Project | What it does | Example |
 | --- | --- | --- |
 | **[bsqlite Studio](https://github.com/lewis289/bsqlite-studio)** | Browse SQLite, build tables and run queries on macOS.<br><sub>`bsqlite` and native UI via FFI</sub> | [Query a file](https://github.com/lewis289/bsqlite-studio/blob/1075b150d436a4b4d65312c43c4390bd6f5b3b20/db_tests.blood#L3) |
+| **[BloodQL](https://github.com/UrosNikolic/bloodql)** | Explore schemas and run queries across databases, including ClickHouse.<br><sub>macOS on Apple silicon · Linux on x86-64</sub> | [Schema browser](https://github.com/UrosNikolic/bloodql/blob/8beee978833450e419c9b851fb3d266a1949bc37/app/clickhouse_tests.blood#L242) |
 
 The reviewed [bsqlite Studio source](https://github.com/lewis289/bsqlite-studio/tree/1075b150d436a4b4d65312c43c4390bd6f5b3b20) had no license file. Check with its authors before reusing code.
 

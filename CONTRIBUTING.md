@@ -1,10 +1,10 @@
 # Contributing to Awesome Blood SQL
 
-Help readers choose a tool for a specific SQL task. You can [suggest a project](https://github.com/culpritsql/awesome-blood-sql/issues/new?template=project.yml) or open a pull request directly. Maintainers are welcome to submit their own work. Tell us how you are involved.
+Help readers choose a tool for a specific database task. You can [suggest a project](https://github.com/culpritsql/awesome-blood-sql/issues/new?template=project.yml) or open a pull request directly. Maintainers are welcome to submit their own work. Tell us how you are involved.
 
 ## What belongs here
 
-- A public Blood implementation with a clear SQL use case. This includes drivers, engines, adapters, query builders, migrations, code generators, test tools and wire formats. A larger project can qualify through a dedicated Blood package.
+- A public Blood implementation for working directly with databases. This includes drivers, engines, adapters, query builders, document mappers, migrations, code generators, database clients, test tools and wire formats. A larger project can qualify through a dedicated Blood package.
 - A README or guide with enough setup information to try it.
 - A working example or test in the source that demonstrates the behavior described. Pin the link to a specific commit. Use a disposable database for examples that change data.
 - A clear account of runtime dependencies and limitations. Mention native libraries, external workers, OS requirements, server features or patches when they affect the choice.
@@ -30,7 +30,7 @@ Copy a row from the relevant section or use this pattern. Replace the uppercase 
 
 ## How we review
 
-Reviewers open the source, setup instructions and pinned example, then check whether the summary and dependencies match them. A codec needs a clear transport boundary. An adapter needs an identified driver or engine. Flag a missing license so readers know to ask about reuse.
+Reviewers open the source, setup instructions and pinned example, then check whether the summary and dependencies match them. Identify whether a codec needs a network transport or works on local data. An adapter needs an identified driver or engine. Flag a missing license so readers know to ask about reuse.
 
 Describe benchmarks only with a reproducible workload and a link to the measurements. For formal verification, link to the precise claim, inputs and assumptions. Distinguish tests, bounded models and proofs. Avoid blanket claims about performance, security or production readiness.
 

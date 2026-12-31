@@ -1,5 +1,5 @@
 name: Suggest a project
-description: Suggest a Blood package or tool for working with SQL.
+description: Suggest a Blood package or tool for working with databases.
 title: "Add "
 body:
   - type: input

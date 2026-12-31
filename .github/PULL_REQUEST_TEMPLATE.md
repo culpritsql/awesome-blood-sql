@@ -1,6 +1,6 @@
 ## Change
 
-Which project or entry does this affect, and what SQL task does it help with?
+Which project or entry does this affect, and what database task does it help with?
 
 ## Evidence
 
