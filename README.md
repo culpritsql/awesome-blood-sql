@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#postgresql">PostgreSQL</a> &ensp; <a href="#sql-server">SQL Server</a> &ensp; <a href="#sqlite-and-duckdb">SQLite and DuckDB</a> &ensp; <a href="#clickhouse">ClickHouse</a> &ensp; <a href="#mongodb">MongoDB</a><br>
+  <a href="#postgresql">PostgreSQL</a> &ensp; <a href="#sql-server">SQL Server</a> &ensp; <a href="#mysql-and-mariadb">MySQL / MariaDB</a> &ensp; <a href="#sqlite-and-duckdb">SQLite and DuckDB</a> &ensp; <a href="#clickhouse">ClickHouse</a> &ensp; <a href="#mongodb">MongoDB</a><br>
   <a href="#query-tools">Query tools</a> &ensp; <a href="#wire-formats">Wire formats</a> &ensp; <a href="#desktop">Desktop</a>
 </p>
 
@@ -24,6 +24,19 @@
 | --- | --- | --- |
 | **[blood-mssql](https://github.com/culpritsql/blood-mssql)** | Stream results and bulk copy rows over TDS.<br><sub>Blood TLS · No FFI · [`sql.Db` needs a patch](https://github.com/culpritsql/blood-mssql/issues/1)</sub> | [Bulk copy](https://github.com/culpritsql/blood-mssql/blob/6cbfa42ce91e608057c7015679cf33481e145f84/tests/live/bulk_tests.blood#L5) |
 | **[mssql-blood](https://github.com/johnbcodes/mssql-blood)** | Run queries through a SQL adapter and test with a mock server.<br><sub>Pluggable TLS and crypto · AWS-LC via FFI</sub> | [Bulk copy](https://github.com/johnbcodes/mssql-blood/blob/b8fd9630f3e7d3abec96331ba6b56a2fe985e98c305bb565345067cc142e5f3c/pkg/mssql/bulk_live_tests.blood#L11) |
+
+## MySQL and MariaDB
+
+| Project | What it does | Example |
+| --- | --- | --- |
+| **[mysql](https://github.com/k11q/mysql)** | Read rows one at a time from MySQL or MariaDB.<br><sub>TLS on by default</sub> | [Read rows](https://github.com/k11q/mysql/blob/8f24850bc5fcfd907cf495297db916701ed60dfd/src/server_tests.blood#L197) |
+| **[blood-mysql](https://github.com/festoinc/blood-mysql)** | Run transactions and read typed results on either server.<br><sub>Client-side parameter binding</sub> | [Typed rows](https://github.com/festoinc/blood-mysql/blob/be35b086558bb675e6abcc2b7c72705e6acd481a/integration_tests.blood#L40) |
+| **[blood-adbc-mysql](https://github.com/RyanCallahan312/blood-adbc-mysql)** | Stream MySQL results into Arrow record batches.<br><sub>ADBC driver · Optional C ABI</sub> | [Row batches](https://github.com/RyanCallahan312/blood-adbc-mysql/blob/924b8a3b9850b61ceed587acb13e5a7871858f78/pkg/mysql_adbc/rows_tests.blood#L191) |
+| **[Dump Splitter](https://github.com/ferow2k/blood-mysqldumpsplitter)** | Extract tables or databases from a MySQL dump.<br><sub>CLI · zlib and libdeflate</sub> | [Split a dump](https://github.com/ferow2k/blood-mysqldumpsplitter/blob/2eeae6d2db2a8a486ffc15cf151ee9e2f87112f0/tests/test_cli.py#L36) |
+| **[Blood Forge](https://github.com/rikirinjani/blood-forge)** | Generate synthetic MySQL and MariaDB data with foreign keys.<br><sub>CLI · Schema file</sub> | [Shop data](https://github.com/rikirinjani/blood-forge/blob/6155acb78d590d039e619976b2910271f277f3ee/examples/shop.forge#L1) |
+| **[blood-mask](https://github.com/rikirinjani/blood-mask)** | Try column masking rules on a sample MySQL dump.<br><sub>Experimental · Synthetic data only</sub> | [Mask rules](https://github.com/rikirinjani/blood-mask/blob/c43c1c17f7c74437d50ba39ac07243fceb390f4a/main_tests.blood#L188) |
+
+For packet decoding without a connection, see [`mysql_wire`](#wire-formats). For SQL generation, see [query tools](#query-tools).
 
 ## SQLite and DuckDB
 
@@ -57,6 +70,8 @@
 | **[sql](https://github.com/anomalyco/blood/tree/dev/pkg/sql)** | Map query results to structs and work with transactions across adapters.<br><sub>A `sql.Db` provider</sub> | [Row counts](https://github.com/anomalyco/blood/blob/c3b7430d145ebedb7248e0b92a86780d14c8c211/pkg/sql/sql_tests.blood#L646) |
 | **[bsqlc](https://github.com/immannino/bsqlc)** | Generate Blood code from PostgreSQL, MySQL or SQLite queries.<br><sub>Code generator using `toml`</sub> | [Generation](https://github.com/immannino/bsqlc/blob/4b842e80c0841a479bac1e5c60739968ff55b1ed/src/e2e_tests.blood#L10) |
 | **[linq-blood-lang](https://github.com/dzmitrys-dev/linq-blood-lang)** | Build typed queries for SQLite and PostgreSQL.<br><sub>`sql` and a database adapter</sub> | [SQLite queries](https://github.com/dzmitrys-dev/linq-blood-lang/blob/53448a9821b6a880ffc631691650313aa1a06689/src/sql_exec_tests.blood#L31) |
+| **[Spatter](https://github.com/rvcas/spatter)** | Build queries with typed columns for MySQL, PostgreSQL and SQLite.<br><sub>Requires a driver to run the SQL</sub> | [Inserts](https://github.com/rvcas/spatter/blob/7e1a68dfb01dbce2779e3299ffa947d6d9a753db/src/mysql/mysql_tests.blood#L139) |
+| **[sea_query](https://github.com/Zul-Qarnain/blood-sea-query)** | Build dynamic SQL and bind values for MySQL, PostgreSQL and SQLite.<br><sub>Standalone query builder</sub> | [Pagination](https://github.com/Zul-Qarnain/blood-sea-query/blob/78bcd56ce5e1b3bf1dbc20c1757bf1f1747432c8/tests/sea_query_tests.blood#L21) |
 
 ## Wire formats
 
@@ -71,12 +86,14 @@
 | --- | --- | --- |
 | **[bsqlite Studio](https://github.com/lewis289/bsqlite-studio)** | Browse SQLite, build tables and run queries on macOS.<br><sub>`bsqlite` and native UI via FFI</sub> | [Query a file](https://github.com/lewis289/bsqlite-studio/blob/1075b150d436a4b4d65312c43c4390bd6f5b3b20/db_tests.blood#L3) |
 | **[BloodQL](https://github.com/UrosNikolic/bloodql)** | Explore schemas and run queries across databases, including ClickHouse.<br><sub>macOS on Apple silicon · Linux on x86-64</sub> | [Schema browser](https://github.com/UrosNikolic/bloodql/blob/8beee978833450e419c9b851fb3d266a1949bc37/app/clickhouse_tests.blood#L242) |
+| **[TableHatch](https://github.com/whatthehanan/tablehatch)** | Stage edits and commit them together on MySQL or MariaDB.<br><sub>macOS on Apple silicon</sub> | [Edit rows](https://github.com/whatthehanan/tablehatch/blob/552a8f88b1fe6845b4aa1d15d442b1d85abdf7b2/src/flow_tests.blood#L262) |
+| **[BloodQuery](https://github.com/blue-hex/bloodquery)** | Browse tables and build filters on MySQL and MariaDB.<br><sub>MySQL client library or MariaDB Connector/C</sub> | [Filters](https://github.com/blue-hex/bloodquery/blob/3328550591f97eabfca1bbafc7df894a76016e9a/query_tests.blood#L122) |
 
 The reviewed [bsqlite Studio source](https://github.com/lewis289/bsqlite-studio/tree/1075b150d436a4b4d65312c43c4390bd6f5b3b20) had no license file. Check with its authors before reusing code.
 
 ## About this list
 
-Project links lead to the current source. Each example opens a test at the commit we reviewed. Check the project’s own setup guide for compatibility. We haven’t run every project.
+Project links lead to the current source. The examples link to code or tests at the commits we reviewed. Check the project’s own setup guide for compatibility. We haven’t run every project.
 
 Culprit SQL maintains this guide and [blood-mssql](https://github.com/culpritsql/blood-mssql). We use the same criteria for all projects.
 
