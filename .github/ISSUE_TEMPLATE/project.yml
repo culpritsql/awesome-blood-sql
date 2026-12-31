@@ -1,0 +1,37 @@
+name: Suggest a project
+description: Suggest a Blood package or tool for working with SQL.
+title: "Add "
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project or package URL
+      description: Link to the public Blood source. Include the package path in a larger repository.
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What can a developer do with it?
+      description: Name the database and a concrete task. Mention how you are involved with the project.
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: Example or test
+      description: Link to an example or test at a specific commit.
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Blood version and setup
+      description: Include the version and setup links, native dependencies, platform limits, and license if known.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: What did you check?
+      description: Reading the source is fine. If you ran it, describe your environment without sharing credentials.
