@@ -26,8 +26,8 @@ body:
   - type: textarea
     id: requirements
     attributes:
-      label: Blood version and setup
-      description: Include the version and setup links, native dependencies, platform limits, and license if known.
+      label: Setup and dependencies
+      description: Link the setup guide. Describe native dependencies, platform limits and the license if known.
     validations:
       required: true
   - type: textarea
